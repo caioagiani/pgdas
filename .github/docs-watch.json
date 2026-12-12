@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Documentação da API PGDAS-D 2027 (Receita Integra)",
+    "url": "https://docs-integrarfb.estaleiro.serpro.gov.br/servicos/simples-nacional/pgdasd2027/",
+    "sha256": "5582257417c27540f37fce47a9d93e706fd77b06ae0c11dc6888aad8e31e8437"
+  },
+  {
+    "name": "Documentação de apoio ao PGDAS-D 2027 (Portal do Simples Nacional)",
+    "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Noticias/NoticiaCompleta.aspx?id=acc81bc4-b65e-4be9-8db1-c9cb3d637aa6",
+    "sha256": "0de83e4f484723b28bf5b7e57881338ae2153867a8438ad608b1c2a67ceb7284"
+  }
+]
