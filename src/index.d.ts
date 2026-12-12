@@ -60,10 +60,32 @@ export declare class HttpTransport {
   ): Promise<unknown>;
 }
 
+/** Célula crua da planilha oficial (células mescladas viram `null`). */
+export type Celula = string | number | null;
+/** Linhas da planilha; a primeira é o cabeçalho. */
+export type Planilha = Celula[][];
+
+export interface DeParaAtividades {
+  fonte: string;
+  novaParaAntiga: Planilha;
+  antigaParaNova: Planilha;
+}
+
+export interface Compatibilidade {
+  fonte: string;
+  final2027_2032: Planilha;
+  ano2033: Planilha;
+}
+
+/**
+ * Valida CNPJ numérico ou alfanumérico (IN RFB 2.229/2024).
+ * Retorna sem máscara e em maiúsculas.
+ */
 export declare function validarCnpj(cnpj: string): string;
+/** Valida período no formato AAAAMM. */
 export declare function validarPeriodoApuracao(periodo: string | number): string;
-export declare function carregarDeParaAtividades(): Promise<unknown>;
-export declare function carregarCompatibilidade(): Promise<unknown>;
+export declare function carregarDeParaAtividades(): Promise<DeParaAtividades>;
+export declare function carregarCompatibilidade(): Promise<Compatibilidade>;
 
 export declare class PgdasClient {
   constructor(config?: PgdasClientConfig);

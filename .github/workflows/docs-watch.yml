@@ -1,0 +1,48 @@
+name: Monitorar documentação oficial
+
+# Abre uma issue quando a documentação do PGDAS-D 2027 muda.
+# Depois de tratar a mudança: node .github/scripts/watch-docs.mjs --update
+# e commite o .github/docs-watch.json no mesmo PR.
+on:
+  schedule:
+    - cron: "17 11 * * *" # diário, 08:17 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Comparar com o baseline
+        id: diff
+        run: echo "changed=$(node .github/scripts/watch-docs.mjs)" >> "$GITHUB_OUTPUT"
+
+      - name: Abrir issue
+        if: steps.diff.outputs.changed != '[]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.diff.outputs.changed }}
+        run: |
+          gh label create docs-oficiais --color FBCA04 \
+            --description "Mudança na documentação da Receita" 2>/dev/null || true
+          echo "$CHANGED" | jq -c '.[]' | while read -r page; do
+            name="$(jq -r .name <<<"$page")"
+            url="$(jq -r .url <<<"$page")"
+            short="$(jq -r '.sha256[0:12]' <<<"$page")"
+            title="Documentação oficial mudou: $name ($short)"
+            if gh issue list --state all --search "\"$short\" in:title" --json number --jq 'length' | grep -qv '^0$'; then
+              echo "Issue já existe para $short"; continue
+            fi
+            gh issue create --title "$title" --label docs-oficiais --body "$(printf '%s\n\n%s\n\n%s' \
+              "A página mudou desde o último baseline: $url" \
+              "Conferir se há endpoints, payloads ou tabelas novas para implementar no pacote." \
+              "Ao tratar: \`node .github/scripts/watch-docs.mjs --update\` e commitar \`.github/docs-watch.json\`.")"
+          done
