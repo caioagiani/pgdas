@@ -1,0 +1,57 @@
+{
+  "author": "Caio Agiani",
+  "description": "Cliente Node.js (não oficial) para a API gratuita do PGDAS-D 2027 da Receita Federal via Receita Integra, com tabelas de domínio da documentação de apoio.",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "default": "./src/index.js",
+      "types": "./src/index.d.ts"
+    },
+    "./data/compatibilidade.json": "./src/data/compatibilidade.json",
+    "./data/de-para-atividades.json": "./src/data/de-para-atividades.json",
+    "./package.json": "./package.json",
+    "./tabelas": {
+      "default": "./src/tabelas.js",
+      "types": "./src/index.d.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "pgdas",
+    "pgdas-d",
+    "simples-nacional",
+    "receita-federal",
+    "receita-integra",
+    "das",
+    "contabilidade"
+  ],
+  "license": "MIT",
+  "main": "./src/index.js",
+  "name": "pgdas",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepublishOnly": "npm test",
+    "test": "node --test"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "types": "./src/index.d.ts",
+  "version": "0.1.0",
+  "homepage": "https://github.com/caioagiani/pgdas#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caioagiani/pgdas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/caioagiani/pgdas/issues"
+  }
+}
