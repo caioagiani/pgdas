@@ -1,21 +1,21 @@
 {
   "author": "Caio Agiani",
-  "description": "Cliente Node.js (não oficial) para a API gratuita do PGDAS-D 2027 da Receita Federal via Receita Integra, com tabelas de domínio da documentação de apoio.",
+  "description": "API PGDAS-D 2027 da Receita Federal em Node.js: cliente para o Simples Nacional (declaração, recibo e DAS) via Receita Integra, validação de CNPJ alfanumérico e tabelas oficiais de atividades. Não oficial.",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.10"
   },
   "exports": {
     ".": {
-      "default": "./src/index.js",
-      "types": "./src/index.d.ts"
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./tabelas": {
+      "types": "./src/tabelas.d.ts",
+      "default": "./src/tabelas.js"
     },
     "./data/compatibilidade.json": "./src/data/compatibilidade.json",
     "./data/de-para-atividades.json": "./src/data/de-para-atividades.json",
-    "./package.json": "./package.json",
-    "./tabelas": {
-      "default": "./src/tabelas.js",
-      "types": "./src/index.d.ts"
-    }
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
@@ -26,11 +26,29 @@
   "keywords": [
     "pgdas",
     "pgdas-d",
+    "pgdasd",
+    "pgdas-d-2027",
     "simples-nacional",
+    "simples",
+    "das",
+    "gerar-das",
+    "declaracao",
     "receita-federal",
     "receita-integra",
-    "das",
-    "contabilidade"
+    "integra-contador",
+    "serpro",
+    "cnpj",
+    "cnpj-alfanumerico",
+    "validar-cnpj",
+    "mei",
+    "contabilidade",
+    "fiscal",
+    "tributario",
+    "reforma-tributaria",
+    "ibs",
+    "cbs",
+    "brasil",
+    "api"
   ],
   "license": "MIT",
   "main": "./src/index.js",
@@ -39,8 +57,10 @@
     "access": "public"
   },
   "scripts": {
-    "prepublishOnly": "npm test",
-    "test": "node --test"
+    "test": "node --test",
+    "check:types": "npx -y -p typescript@5 tsc --noEmit --strict src/index.d.ts src/tabelas.d.ts",
+    "check:pkg": "npx -y publint --strict",
+    "prepublishOnly": "npm test"
   },
   "sideEffects": false,
   "type": "module",

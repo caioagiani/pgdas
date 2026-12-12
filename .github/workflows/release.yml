@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # criar o GitHub Release
+  id-token: write # trusted publishing (OIDC) + provenance no npm
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing exige npm >= 11.5.1.
+      - run: npm install -g npm@latest
+
+      - name: Tag confere com package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME difere da versão v$version do package.json"
+            exit 1
+          fi
+
+      - run: npm test
+      - run: npm run check:types
+      - run: npm run check:pkg
+
+      - name: Publicar no npm
+        run: |
+          tag=latest
+          case "$GITHUB_REF_NAME" in *-*) tag=next ;; esac
+          npm publish --provenance --access public --tag "$tag"
+        env:
+          # Opcional: só usado enquanto o trusted publishing não estiver configurado.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: GitHub Release
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag $prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
